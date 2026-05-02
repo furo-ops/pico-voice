@@ -1,0 +1,18 @@
+[Unit]
+Description=pico-voice local voice assistant
+After=network.target sound.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pico-voice
+ExecStart=/home/pi/pico-voice-env/bin/python /home/pi/pico-voice/main.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
